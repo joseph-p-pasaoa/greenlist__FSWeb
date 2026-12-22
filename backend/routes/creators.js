@@ -127,10 +127,11 @@ router.post("/add", upload.single('avatarFile'), async (req, res, next) => {
         });
     } catch (err) {
         console.log(err);
+        const [ , publicMessage = null ] = err.message.split('__'); // only our own errors have one
         res.json({
             status: "fail",
             message: "unable to create user",
-            payload: err.message
+            payload: publicMessage
         });
     }
 });

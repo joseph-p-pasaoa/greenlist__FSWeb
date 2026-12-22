@@ -14,14 +14,13 @@ const handleError = (err, req, res, next) => {
   // catch and parse error.messages for relevant http code
   let [ code, msg = code ] = err.message.split('__');
 
-  // if "__" wasn't found, error was not thrown from a customized instance
-  if (msg === code) {
+  // without a status code prefix, the error was not thrown from a customized instance
+  if (msg === code || !/^\d{3}$/.test(code)) {
     res.status(500);
-    msg = `(back) error: ${msg}`;
-    console.log(msg);
+    console.log("(back)", err); // details stay in the server log
     res.json({
         status: "fail",
-        message: msg,
+        message: "(back) error: something went wrong on the server",
         payload: null
     });
   } else {
