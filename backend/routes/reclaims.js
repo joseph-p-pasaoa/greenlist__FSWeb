@@ -5,6 +5,7 @@ const multer = require('multer');
 const handleError = require('../helpers/handleError');
 const processInput = require('../helpers/processInput');
 const reclaimsQueries = require('../queries/reclaimsQueries');
+const { requireLogin } = require('../helpers/session');
 
 
 /* FILE UPLOAD */
@@ -80,14 +81,14 @@ router.get('/sellReclaimed/:id/:inNeed', async (req, res, next) => {
 });
 
 
-router.post('/add/', upload.array('reclaimPhotos', 12), async (req, res, next) => {
+router.post('/add/', requireLogin, upload.array('reclaimPhotos', 12), async (req, res, next) => {
     try {
         const name = processInput(req.body.name, "hardVarchar50", "name");
         const composition = processInput(req.body.composition, "hardVarchar150", "composition");
         const quantity_num = processInput(req.body.quantity_num, "idNum", "quantity num");
         const quantity_label = processInput(req.body.quantity_label, "hardVarchar25", "quantity label");
         const body = processInput(req.body.body, "hardText", "body");
-        const creator_id = processInput(req.body.creator_id, "idNum", "creator id");
+        const creator_id = req.creatorId; // never trust an id sent by the browser
         const is_need = processInput(req.body.is_need, "bool", "is need boolean");
         const photo_url_array = processInput(req, "reclaimPhotoUrls", "photo urls");
 
@@ -113,10 +114,10 @@ router.post('/add/', upload.array('reclaimPhotos', 12), async (req, res, next) =
 });
 
 
-router.delete('/delete/:id', async (req, res, next) => {
+router.delete('/delete/:id', requireLogin, async (req, res, next) => {
     try {
         const id = processInput(req.params.id, "idNum", "id")
-        const response = await reclaimsQueries.deleteReclaim(id);
+        const response = await reclaimsQueries.deleteReclaim(id, req.creatorId);
         res.status(201);
         res.json({
             status: "success",

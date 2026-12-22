@@ -109,14 +109,14 @@ const addReclaim = async (bodyObj) => {
 }
 
 
-const deleteReclaim = async (id) => {
+const deleteReclaim = async (id, creator_id) => {
   try {
     const deleteQuery = `
       DELETE FROM reclaims
-      WHERE id = $/id/
+      WHERE id = $/id/ AND creator_id = $/creator_id/
       RETURNING *;
     `;
-    return await db.one(deleteQuery, { id });
+    return await db.one(deleteQuery, { id, creator_id });
   } catch (err) {
     if (err.message === "No data returned from the query.") {
       throw new Error(`404__error: reclaim ${id} does not exist`);

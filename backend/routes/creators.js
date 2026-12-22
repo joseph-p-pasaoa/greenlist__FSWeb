@@ -5,6 +5,7 @@ const multer = require('multer');
 const handleError = require('../helpers/handleError');
 const processInput = require('../helpers/processInput');
 const { hashPassword, verifyPassword } = require('../helpers/passwords');
+const { startSession, endSession, requireLogin } = require('../helpers/session');
 const creatorsQueries = require('../queries/creatorsQueries')
 
 
@@ -71,6 +72,7 @@ router.post('/auth', async (req, res, next) => {
         let response = await creatorsQueries.getCreatorByLogin(username);
         if (await verifyPassword(password, response.password)) {
             const { id, username, avatar_url } = response;
+            startSession(res, id);
             res.json({
                 status: "success",
                 message: `creator ${username} has logged in`,
@@ -137,6 +139,7 @@ router.post("/add", upload.single('avatarFile'), async (req, res, next) => {
           address,
           avatar_url
         });
+        startSession(res, response.id);
         res.status(201);
         res.json({
             status: "success",
@@ -154,9 +157,18 @@ router.post("/add", upload.single('avatarFile'), async (req, res, next) => {
 });
 
 
-router.patch("/edit/:id", upload.single("creator"), async (req, res, next) => {
+router.post('/logout', (req, res) => {
+    endSession(res);
+    res.json({ status: "success", message: "logged out", payload: null });
+});
+
+
+router.patch("/edit/:id", requireLogin, upload.single("creator"), async (req, res, next) => {
     try {
         const id =  processInput(req.params.id, "idNum", "id");
+        if (id !== req.creatorId) {
+            throw new Error("403__error: you can only edit your own profile");
+        }
         const username = processInput(req.body.username, "hardVarchar25", "username");
         const firstname = processInput(req.body.firstname, "hardVarchar25", "firstname");
         const lastname = processInput(req.body.lastname, "hardVarchar25", "lastname");

@@ -7,6 +7,7 @@ Client APP Main | Greenlist Registry (a full-stack sustainable material forum ap
 /* IMPORTS */
 import React from 'react'
 import { Switch, Route, withRouter, Redirect } from 'react-router-dom'
+import axios from 'axios'
 
 import './reset.css';
 import './App.css';
@@ -34,6 +35,18 @@ class App extends React.Component {
     avatarUrl: null
   }
 
+  componentDidMount() {
+    // log out here too when the server no longer accepts the session
+    this.sessionCheck = axios.interceptors.response.use(undefined, error => {
+      if (error.response?.status === 401) this.resetUser();
+      return Promise.reject(error);
+    });
+  }
+
+  componentWillUnmount() {
+    axios.interceptors.response.eject(this.sessionCheck);
+  }
+
   componentDidUpdate = (prevProps, prevStates) => {
     if (prevStates.id !== this.state.id) {
       this.resyncCurrent();
@@ -52,6 +65,7 @@ class App extends React.Component {
   }
 
   resetUser = () => {
+    axios.post('/creators/logout').catch(err => console.log('ERROR', err));
     localStorage.removeItem('cId');
     localStorage.removeItem('cUsername');
     localStorage.removeItem('cAvatarUrl');
