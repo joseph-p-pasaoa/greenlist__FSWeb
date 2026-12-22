@@ -49,32 +49,50 @@ Greenlist can be implemented sooner rather than later into the fashion ecosystem
 
 ---
 
+## Project History
+
+The team built this app for the hackathon in 2020. That code is preserved at the [`original-2020`](https://github.com/joseph-p-pasaoa/greenlist__FSWeb/tree/original-2020) tag.
+
+In 2026, Joseph P. Pasaoa updated the tools and fixed security problems. The design and features are still the team's work.
+
+- **Tools:** Create React App was replaced by Vite, and React, Express, Bootstrap and Node.js were upgraded.
+- **Passwords:** they are stored as scrypt hashes and are never sent back to the browser.
+- **Logins:** the server now sets a signed cookie, and only a logged in creator can change their own profile and posts.
+- **Uploads:** only JPEG, PNG, GIF and WebP images up to 5 MB are saved, under generated names.
+- **Unused routes:** supplier accounts were never built, so the routes that change suppliers, products or single photos now refuse requests.
+
+This is a demo to run on your own machine. It has no rate limiting, and it is not hardened for public hosting.
+
+---
+
 ## Developers' Notes
 
 ## **I. Technologies Implemented**
 
-+ PostgreSQL 12.1
-+ Express.js 4.16.1
-+ React 16.13.0
-+ React/Redux 7.2.0
-+ Redux 4.0.5
-+ React Router Web 5.1.2
-+ Pg-promise 10.4.4
-+ Axios 0.19.2
-+ Bootstrap 4.4.1
-+ React Bootstrap Carousel 4.0.3
-+ Multer 1.4.2
-+ Node.js 13.8.0
-+ JavaScript ES5+
++ PostgreSQL
++ Express.js 5
++ React 19
++ React/Redux 9
++ Redux 5
++ React Router Web 5
++ Pg-promise 12
++ Axios 1
++ Bootstrap 5 and React Bootstrap 2
++ Multer 2
++ Node.js 24
++ Vite
++ JavaScript ES2015+
 + CSS3
 + HTML5
 + Git / Github
 
 ## **II. Setup**
 
-+ To run **GREENLIST**, first instantiate and seed the PostgresQL database from the root:
+You need Node.js 24 or newer and a local PostgreSQL server.
+
++ To run **GREENLIST**, first instantiate and seed the PostgresQL database from the root. This drops and recreates `greenlist_registry_db`:
   ```
-  $ psql -f database/greenlist_registry_db.sql
+  $ psql -d postgres -f backend/database/greenlist_registry_db.sql
   ```
 
 + Second, install and run the backend locally using npm:
@@ -86,7 +104,7 @@ Greenlist can be implemented sooner rather than later into the fashion ecosystem
 
 + And lastly in a second instance, install and run the frontend locally using npm:
   ```
-  $ cd ../../frontend
+  $ cd frontend
   $ npm install
   $ npm start
   ```
@@ -95,13 +113,16 @@ Greenlist can be implemented sooner rather than later into the fashion ecosystem
 
   http://localhost:12000/
 
++ Demo login: `EmilyS` with password `123`.
+
++ Run `npm test` in `frontend` or `backend`. The backend tests write to the database, so seed it again afterwards. Set `COOKIE_SECRET` if logins should survive a server restart.
+
 ## **III. Developers' To Dos**
 
 + Materials Research Dashboard
 + Styling Consistency
 + Mobile Device Responsiveness
 + Further Bootstrap Integration
-+ Encrypted User-Auth
 
 ## **IV. Frontend Wireframes**
 
@@ -169,6 +190,8 @@ Greenlist can be implemented sooner rather than later into the fashion ecosystem
 ---
 
 ## **VI. Server Endpoints**
+
+`POST /creators/auth` logs in and `POST /creators/logout` logs out. Editing a creator and adding or deleting a reclaim need a login. All `POST`, `PATCH` and `DELETE` routes for resourcers, products and photos return `403`.
 
 - **Creators**
 
