@@ -18,9 +18,11 @@ class NavigationBar extends React.Component {
   }
 
 
+  handleResize = () => this.setState({ navbarWidth: this.setNavbarWidth() });
+
   async componentDidMount() {
-    this.setState({ navbarWidth: this.setNavbarWidth() });
-    window.addEventListener('resize', () => this.setState({ navbarWidth: this.setNavbarWidth() }));
+    this.handleResize();
+    window.addEventListener('resize', this.handleResize);
     await this.handleGetMaterials()
   }
 
@@ -29,7 +31,7 @@ class NavigationBar extends React.Component {
   }
 
   componentWillUnmount() {
-    window.removeEventListener('resize', () => this.setState({ navbarWidth: this.setNavbarWidth() }));
+    window.removeEventListener('resize', this.handleResize);
   }
 
   // checks and returns width of #jNavbar each window resize call through lifecycle components above
