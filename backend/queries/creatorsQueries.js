@@ -133,22 +133,22 @@ const updateCreator = async (bodyObj) => {
           firstname = $/firstname/,
           lastname = $/lastname/,
           password = $/password/,
-          email = $/email/,
+          email = $/email/
     `;
     if (bodyObj.about) {
-      postQuery += `about = $/about/,`;
+      postQuery += `, about = $/about/`;
     }
     if (bodyObj.phone_number) {
-      postQuery += `phone_number = $/phone_number/,`;
+      postQuery += `, phone_number = $/phone_number/`;
     }
     if (bodyObj.website_url) {
-      postQuery += `website_url = $/website_url/,`;
+      postQuery += `, website_url = $/website_url/`;
     }
     if (bodyObj.address) {
-      postQuery += `address = $/address/,`;
+      postQuery += `, address = $/address/`;
     }
     if (bodyObj.avatar_url) {
-      postQuery += `avatar_url = $/avatar_url/`;
+      postQuery += `, avatar_url = $/avatar_url/`;
     }
     postQuery += `
       WHERE id = $/id/
