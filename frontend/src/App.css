@@ -164,9 +164,20 @@ body {
 }
 
 .j-form .form-row {
+  display: flex;
+  flex-wrap: wrap;
   width: 100%;
   justify-content: flex-end;
-  margin-bottom: 11px;
+  margin: 0 -5px 11px;
+}
+
+/* links are underlined only on hover */
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }
 
 .j-form button {

@@ -2,7 +2,6 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
 import Carousel from "react-bootstrap/Carousel";
-import "react-bootstrap-carousel/dist/react-bootstrap-carousel.css";
 import "./Creator.css"
 
 
