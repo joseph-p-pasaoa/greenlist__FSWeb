@@ -4,6 +4,7 @@ const router = express.Router();
 const handleError = require("../helpers/handleError");
 const processInput = require("../helpers/processInput");
 const queries = require("../queries/productsQueries");
+const blockWrite = require("../helpers/blockWrite");
 
 router.get("/", async (req, res, next) => {
   try {
@@ -34,7 +35,7 @@ router.get("/:resourcers_id", async (req, res, next) => {
   }
 });
 
-router.post("/add", async (req, res, next) => {
+router.post("/add", blockWrite, async (req, res, next) => {
   try {
     const name = processInput(req.body.name, "hardVarchar50", "name");
 
@@ -66,15 +67,11 @@ router.post("/add", async (req, res, next) => {
     });
   } catch (err) {
     handleError(err, req, res, next);
-      throw new Error(
-        `403__error: product ${bodyObj.name
-          } already exists. Please try again with a new product.`
-      );
   }
 });
 
 
-router.delete("/delete/:id", async (req, res, next) => {
+router.delete("/delete/:id", blockWrite, async (req, res, next) => {
   try {
     const id = processInput(req.params.id, "idNum", "product id");
     const deletedProduct = await queries.deleteProduct(id);

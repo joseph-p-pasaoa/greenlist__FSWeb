@@ -5,6 +5,7 @@ const handleError = require("../helpers/handleError");
 const processInput = require("../helpers/processInput");
 const queries = require("../queries/resourcersQueries");
 const { hashPassword } = require("../helpers/passwords");
+const blockWrite = require("../helpers/blockWrite");
 
 router.get("/", async (req, res, next) => {
   try {
@@ -35,7 +36,7 @@ router.get("/:id", async (req, res, next) => {
   }
 });
 
-router.post("/add", async (req, res, next) => {
+router.post("/add", blockWrite, async (req, res, next) => {
   try {
     const company = processInput(req.body.company, "hardVarchar25", "company");
     const password = processInput(
@@ -83,7 +84,7 @@ router.post("/add", async (req, res, next) => {
   }
 });
 
-router.patch("/edit/:id", async (req, res, next) => {
+router.patch("/edit/:id", blockWrite, async (req, res, next) => {
   try {
     const id = processInput(req.params.id, "idNum", "id");
     const company = processInput(req.body.company, "hardVarchar25", "company");
