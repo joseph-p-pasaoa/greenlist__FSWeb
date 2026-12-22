@@ -40,7 +40,7 @@ app.use('/search', searchRouter);
 
 /* ERROR HANDLING */
     // no-route catch
-app.use("*", (req, res) => {
+app.use((req, res) => {
     res.status(404).send(
       'error: no such route found on the Greenlist Registry server. Try again after fixing your route.'
     );
