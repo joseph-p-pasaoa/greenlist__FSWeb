@@ -1,37 +1,16 @@
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
 
 const handleError = require('../helpers/handleError');
 const processInput = require('../helpers/processInput');
 const { hashPassword, verifyPassword } = require('../helpers/passwords');
 const { startSession, endSession, requireLogin } = require('../helpers/session');
 const creatorsQueries = require('../queries/creatorsQueries')
+const imageUpload = require('../helpers/imageUpload');
 
 
 /* FILE UPLOAD */
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-      cb(null, './public/images/creators');
-    },
-    filename: (req, file, cb) => {
-      const fileName = Date.now() + "-" + file.originalname;
-      cb(null, fileName);
-    }
-});
-  
-const fileFilter = (req, file, cb) => {
-  if ((file.mimetype).slice(0, 6) === 'image/') {
-      cb(null, true);
-  } else {
-      cb(null, false);
-  }
-}
-
-const upload = multer({
-    storage: storage,
-    fileFilter: fileFilter
-});
+const upload = imageUpload('creators');
 
 
 // getAllCreators
