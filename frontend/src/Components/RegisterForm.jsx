@@ -108,7 +108,7 @@ class RegisterForm extends React.Component {
             />
 
             <input
-              type="text"
+              type="password"
               placeholder="Password"
               name="password"
               onChange={this.handleInputs}
