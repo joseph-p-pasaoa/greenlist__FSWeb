@@ -9,7 +9,7 @@ CREATE TABLE creators
     username VARCHAR(25) UNIQUE NOT NULL,
     firstname VARCHAR(25) NOT NULL,
     lastname VARCHAR(25) NOT NULL,
-    password VARCHAR(50) NOT NULL,
+    password TEXT NOT NULL,
     about TEXT DEFAULT '',
     avatar_url TEXT DEFAULT '',
     phone_number VARCHAR(25) DEFAULT '',
@@ -22,7 +22,7 @@ CREATE TABLE resourcers
 (
     id SERIAL PRIMARY KEY,
     company VARCHAR(50) UNIQUE NOT NULL,
-    password VARCHAR(50) NOT NULL,
+    password TEXT NOT NULL,
     about TEXT DEFAULT '',
     avatar_url TEXT DEFAULT '',
     phone_number VARCHAR(25) DEFAULT '',
@@ -79,31 +79,32 @@ CREATE TABLE photos
 
 
 /* SEED DATA */
+-- Demo logins: EmilyS, CarlosR, HeatherW and JacobD. Each password is 123, stored as a scrypt hash.
 INSERT INTO creators
     (username, firstname, lastname, password, about, avatar_url, phone_number, email, website_url, address)
 VALUES
-    ('EmilyS', 'Emily', 'Smith', '123', 'Hi, my name is Emily! I''m a creative and visionary fashion designer from New York City. I now have 9 years producing and designing my own clothing.', 'http://localhost:11500/images/creators/emilyS.jpg', '(347)-555-5555', 'emilysmith@pursuit.org', 'eSmith.com', 'New York, NY'),
+    ('EmilyS', 'Emily', 'Smith', '09174396cabb808ec66a1cfb5670cc31:5b48779b2efe51560265c18be6b2b9df7393619cbf0b4b2442ec299ce7ceed297ef97eb3e03871a95af85d3e6484bc1fd54808a90979adfce2413ad8f498963a', 'Hi, my name is Emily! I''m a creative and visionary fashion designer from New York City. I now have 9 years producing and designing my own clothing.', 'http://localhost:11500/images/creators/emilyS.jpg', '(347)-555-5555', 'emilysmith@pursuit.org', 'eSmith.com', 'New York, NY'),
 
-    ('CarlosR', 'Carlos', 'Ramos', '123', 'Hi everyone! I''m Carlos, a Lover of fashion and expressing yourself.', 'http://localhost:11500/images/creators/carlosR.jpg', '(347)-555-5555', 'carlosRamos@pursuit.org', 'carlosramos.com', 'New York, NY'),
+    ('CarlosR', 'Carlos', 'Ramos', 'f7f499acc5c2fa8339754290b92027c9:a7781e7c825b98f16b6b1483e6d772b058fc0bd82107a256361532bea77647b192bedb457c51b5f5b3f5bcd69e36d8a26ac79929cfb67daa1c10abe4519617a2', 'Hi everyone! I''m Carlos, a Lover of fashion and expressing yourself.', 'http://localhost:11500/images/creators/carlosR.jpg', '(347)-555-5555', 'carlosRamos@pursuit.org', 'carlosramos.com', 'New York, NY'),
 
-    ('HeatherW', 'Heather', 'Williams', '123', 'Happy to know that what may be deadstock to me can be repurposed!', 'http://localhost:11500/images/creators/heatherW.jpg', '(917)-555-5555', 'heatherw@pursuit.org', 'heatherdesgins.com', 'San Franciso, CA'),
+    ('HeatherW', 'Heather', 'Williams', 'aa27ac0e27100cf30208a47d26be064e:611e8a1042cbc222b619071d43405f4a5f5fd995c6f280a3e35706b25ac4a7c19d7aa4cefdad53d8146641313cbb33d4bbae4e28456f4ebb44a0b86208fd90e9', 'Happy to know that what may be deadstock to me can be repurposed!', 'http://localhost:11500/images/creators/heatherW.jpg', '(917)-555-5555', 'heatherw@pursuit.org', 'heatherdesgins.com', 'San Franciso, CA'),
 
-    ('JacobD', 'Jacob', 'Davis', '123', 'I''m Jacob. I love experimenting with colors and patterns.', 'http://localhost:11500/images/creators/jacobD.jpg', '(917)-555-5555', 'jacobdavis@pursuit.org', 'davisdesgins.com', 'LA, CA');
+    ('JacobD', 'Jacob', 'Davis', '67ba5b2d95234e701561adc8f56c9f9d:9568e40e2df65f2dc282c853295b66cb47fb5ee50e24cd3bf687eed8b84e252aa73bdd8e107f46e10d4769dccdcc719b0f89e9733039267008e867d68b32d688', 'I''m Jacob. I love experimenting with colors and patterns.', 'http://localhost:11500/images/creators/jacobD.jpg', '(917)-555-5555', 'jacobdavis@pursuit.org', 'davisdesgins.com', 'LA, CA');
 
 INSERT INTO resourcers
     (company, password, about, avatar_url, phone_number, email, website_url, address)
 VALUES
-    ('Organic Cotton Plus', '123', 'Organic Cotton Plus sets aside organic cotton bales to create 100% certified fabrics for individuals and small businesses.', 'http://localhost:11500/images/resourcers/OrganicCottonPlus.jpg', '(855) SEW-PURE', 'customerservice@organiccottonplus.com', 'https://organiccottonplus.com/', 'USA'),
+    ('Organic Cotton Plus', 'c331a44f883cf2fc0d4d42b5cde2f9e4:18f31a016eca910e5ac40fb6d0ccaa65e715ee72d45d4dbcdda95cf3e0daec22729de8da87fb22c1a5b9ffa86f5747db8f369e4bb363742d9f486d962b601a3c', 'Organic Cotton Plus sets aside organic cotton bales to create 100% certified fabrics for individuals and small businesses.', 'http://localhost:11500/images/resourcers/OrganicCottonPlus.jpg', '(855) SEW-PURE', 'customerservice@organiccottonplus.com', 'https://organiccottonplus.com/', 'USA'),
 
-    ('DiscoveryKnitting', '123', 'All of our organic yarns are GOTS ceritified.', 'https://wendyward.files.wordpress.com/2018/04/pic10-web1.jpg', '(917)-692-2406', 'usa@discoveryknitting.co.uk', 'https://discoveryknitting.co.uk/', 'UK'),
+    ('DiscoveryKnitting', 'f1f39879df4085b7fd4675fd1c9d038e:43aef288a1f4467e68925333104d3bb902daedc59936b6473d9cb956426cd2bfc6f73e564301e243d15de1d9aa185ec7461baa4f701da6fe5e79ad4ce98a6bba', 'All of our organic yarns are GOTS ceritified.', 'https://wendyward.files.wordpress.com/2018/04/pic10-web1.jpg', '(917)-692-2406', 'usa@discoveryknitting.co.uk', 'https://discoveryknitting.co.uk/', 'UK'),
 
-    ('Honeybegood', '123', 'Dedicated to promoting organic and sustainable fabrics for the quilting and sewing arts.', 'http://localhost:11500/images/resourcers/honeyBeGood.jpg', '(555)-555-5555', 'buzz@honeybegood.com', 'https://www.honeybegood.com/', 'Winsted, Connecticut'),
+    ('Honeybegood', '9988a748cb45971979fe0e5fc19ab242:1757657b821d95ea070cf32fd4ca8eaabc0c16c1ea7308d810cceb50386ab3051d87974968ad65e7bf42159d792ef7f893bb143f2b7e3427192e69c3dde307d8', 'Dedicated to promoting organic and sustainable fabrics for the quilting and sewing arts.', 'http://localhost:11500/images/resourcers/honeyBeGood.jpg', '(555)-555-5555', 'buzz@honeybegood.com', 'https://www.honeybegood.com/', 'Winsted, Connecticut'),
 
-    ('MoodFabrics', '123', 'NYC shop that sells orangic fabrics such as organic linen, silk and cotton.', 'http://localhost:11500/images/resourcers/moodFabrics.jpg', '(212)-730-5003', 'INFO@MOODFABRICS.COM', 'https://www.moodfabrics.com/', '225 W 37th St 3rd floor, New York, NY 10018'),
+    ('MoodFabrics', '002c26f00778d6bf0ca3cb223937d34c:5aee9b77277aad43743e042c065ec40588ae1650023c58e9ffee7b8aecc091a1ce5f7724dca82473354f16a9fdd540c2464c63a9cec935710b66306b858c3bcb', 'NYC shop that sells orangic fabrics such as organic linen, silk and cotton.', 'http://localhost:11500/images/resourcers/moodFabrics.jpg', '(212)-730-5003', 'INFO@MOODFABRICS.COM', 'https://www.moodfabrics.com/', '225 W 37th St 3rd floor, New York, NY 10018'),
 
-    ('Organic Fabric Company', '123', 'All of our fabrics are certified organic and none of it contains any polyester, bamboo, or rayon.', 'http://localhost:11500/images/resourcers/organicFabricCompany.jpg', '(555)-555-5555', 'Hello@OrganicFabricCo.com', 'https://www.organicfabriccompany.com/', 'CA'),
+    ('Organic Fabric Company', '00d5262db06f754cae0b8fc44152d4f9:6c72f9965130a94f8c6eeaa08143c5c05eb2283d1a0d27dea7f58e2f260f5e053c46e964eed751ed48367db05c0f9a22cab2f61921dead58a1c2841f7269d15a', 'All of our fabrics are certified organic and none of it contains any polyester, bamboo, or rayon.', 'http://localhost:11500/images/resourcers/organicFabricCompany.jpg', '(555)-555-5555', 'Hello@OrganicFabricCo.com', 'https://www.organicfabriccompany.com/', 'CA'),
 
-    ('Bulk Hemp WareHouse', '123', 'We aim to be a World Class Company and supplier of the best hemp fabrics and fibers tailored for your projects, products, needs and desires.', 'http://localhost:11500/images/resourcers/bulkHempWareHouse.jpg', '(805)-410-4367', 'support (at) bulkhempwarehouse.com', 'https://www.bulkhempwarehouse.com/', 'Pahrump, NV');
+    ('Bulk Hemp WareHouse', 'd7fa44560559b9843cc1e546a41242f2:2e67170f521afb9af815ff56741de2daa1fd969720b70e38c22b6d026a6acf0d1dd096fb3cd2efe46755d2be4a72c4e96e63490d9f58179e0047785f1a4cd8da', 'We aim to be a World Class Company and supplier of the best hemp fabrics and fibers tailored for your projects, products, needs and desires.', 'http://localhost:11500/images/resourcers/bulkHempWareHouse.jpg', '(805)-410-4367', 'support (at) bulkhempwarehouse.com', 'https://www.bulkhempwarehouse.com/', 'Pahrump, NV');
 
 
 INSERT INTO materials

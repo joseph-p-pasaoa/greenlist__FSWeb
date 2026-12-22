@@ -4,6 +4,7 @@ const router = express.Router();
 const handleError = require("../helpers/handleError");
 const processInput = require("../helpers/processInput");
 const queries = require("../queries/resourcersQueries");
+const { hashPassword } = require("../helpers/passwords");
 
 router.get("/", async (req, res, next) => {
   try {
@@ -63,7 +64,7 @@ router.post("/add", async (req, res, next) => {
 
     const response = await queries.addResourcer({
       company,
-      password,
+      password: await hashPassword(password),
       about,
       avatar_url,
       phone_number,
@@ -114,7 +115,7 @@ router.patch("/edit/:id", async (req, res, next) => {
     const response = await queries.editResourcer ({
       id,
       company,
-      password,
+      password: await hashPassword(password),
       about,
       avatar_url,
       phone_number,

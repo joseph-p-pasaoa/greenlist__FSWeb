@@ -4,6 +4,7 @@ const multer = require('multer');
 
 const handleError = require('../helpers/handleError');
 const processInput = require('../helpers/processInput');
+const { hashPassword, verifyPassword } = require('../helpers/passwords');
 const creatorsQueries = require('../queries/creatorsQueries')
 
 
@@ -68,7 +69,7 @@ router.post('/auth', async (req, res, next) => {
         const username = processInput(req.body.username, "hardVarchar25", "username");
         const password = processInput(req.body.password, "hardVarchar50", "password");
         let response = await creatorsQueries.getCreatorByLogin(username);
-        if (response.password === password) {
+        if (await verifyPassword(password, response.password)) {
             const { id, username, avatar_url } = response;
             res.json({
                 status: "success",
@@ -88,7 +89,7 @@ router.post('/auth', async (req, res, next) => {
         res.json({
             status: "fail",
             message: "unable to authorize user",
-            payload: err.message
+            payload: null
         });
     }
 });
@@ -128,7 +129,7 @@ router.post("/add", upload.single('avatarFile'), async (req, res, next) => {
           username,
           firstname,
           lastname,
-          password,
+          password: await hashPassword(password),
           email,
           about,
           phone_number,
@@ -167,7 +168,8 @@ router.patch("/edit/:id", upload.single("creator"), async (req, res, next) => {
         const address = processInput(req.body.address, "softVarchar150", "address");
         const avatar_url = processInput(req, "creatorPhotoUrl", "avatar url");
 
-        const response = await creatorsQueries.updateCreator({ username, firstname, lastname, password, about, avatar_url, phone_number, email, website_url, address, id });
+        const passwordHash = await hashPassword(password);
+        const response = await creatorsQueries.updateCreator({ username, firstname, lastname, password: passwordHash, about, avatar_url, phone_number, email, website_url, address, id });
         res.status(201);
         res.json({
             status: "success",

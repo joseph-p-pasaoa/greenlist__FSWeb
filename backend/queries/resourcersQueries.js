@@ -1,5 +1,8 @@
 const db = require("../helpers/db");
 
+// every resourcer column except the password hash
+const PUBLIC_COLUMNS = "id, company, about, avatar_url, phone_number, email, website_url, address";
+
 const getAllResourcers = async () => {
   const getQuery = `
       SELECT resourcers.id,
@@ -19,7 +22,7 @@ const getAllResourcers = async () => {
 const getResourcerById = async id => {
   try {
     const getQuery = `
-        SELECT *
+        SELECT ${PUBLIC_COLUMNS}
         FROM resourcers
         WHERE id = $/id/;
       `;
@@ -39,7 +42,7 @@ const addResourcer = async bodyObj => {
         VALUES ($/company/
           , $/password/, $/about/, $/avatar_url/, $/phone_number/, $/email/,
           $/website_url/, $/address/
-        ) RETURNING *;
+        ) RETURNING ${PUBLIC_COLUMNS};
       `;
     return await db.one(postQuery, bodyObj);
   } catch (err) {
@@ -64,7 +67,7 @@ const editResourcer = async (bodyObj) => {
   website_url= $/website_url/,
   address = $/company/
   where id = $/id/
-  RETURNING *;
+  RETURNING ${PUBLIC_COLUMNS};
   `;
 
     return await db.one(patchQuery, bodyObj);
