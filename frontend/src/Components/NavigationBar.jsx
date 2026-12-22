@@ -5,7 +5,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 import NavDropdown from 'react-bootstrap/NavDropdown'
 import './NavigationBar.css'
-const logo = require('../assets/images/logo_200228.png');
+import logo from '../assets/images/logo_200228.png';
 
 
 class NavigationBar extends React.Component {

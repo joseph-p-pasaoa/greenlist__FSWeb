@@ -2,7 +2,7 @@ import React from "react";
 import { Link, withRouter } from "react-router-dom";
 import axios from "axios";
 import './Welcome.css';
-const logo = require('../assets/images/logo_200228.png');
+import logo from '../assets/images/logo_200228.png';
 
 class Welcome extends React.Component {
   constructor(props) {
