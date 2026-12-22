@@ -199,6 +199,15 @@ test('routes with no owner to check refuse changes', async () => {
   }
 });
 
+test('security headers are sent and images stay usable by the frontend', async () => {
+  const res = await fetch(`${base}/images/materials/hemp.jpeg`);
+
+  assert.equal(res.headers.get('cross-origin-resource-policy'), 'same-site');
+  assert.ok(res.headers.get('content-security-policy'));
+  assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(res.headers.get('x-powered-by'), null);
+});
+
 test('an unknown route returns 404', async () => {
   assert.equal((await send('GET', '/nothing-here')).status, 404);
 });
