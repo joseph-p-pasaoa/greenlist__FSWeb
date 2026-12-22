@@ -10,15 +10,16 @@ const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
+const helmet = require('helmet');
 const { COOKIE_SECRET } = require('./helpers/session');
 
+// the frontend runs on another local port and loads images from this server
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'same-site' } }));
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser(COOKIE_SECRET));
-app.use(express.static(path.join(__dirname, 'public'), {
-    setHeaders: (res) => res.set('X-Content-Type-Options', 'nosniff')
-}));
+app.use(express.static(path.join(__dirname, 'public')));
 
 
 /* ROUTING */
